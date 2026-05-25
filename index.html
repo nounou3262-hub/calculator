@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>آلتي الحاسبة الأولى</title>
+    <style>
+        /* هذا الجزء لتلوين الآلة الحاسبة وجعلها في منتصف الشاشة */
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #1a1a1a; color: white; }
+        .calculator { background: #333; padding: 20px; border-radius: 10px; text-align: center; box-shadow: 0px 4px 10px rgba(0,0,0,0.5); }
+        input { width: 80px; padding: 10px; margin: 5px; font-size: 16px; text-align: center; border-radius: 5px; border: none; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; }
+        button:hover { background: #0056b3; }
+        h2 { margin-top: 15px; color: #4caf50; }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h3>آلة حاسبة بسيطة</h3>
+        <input type="number" id="num1" placeholder="الرقم الأول">
+        <input type="number" id="num2" placeholder="الرقم الثاني">
+        <br><br>
+        <button onclick="calculate('+')">+</button>
+        <button onclick="calculate('-')">-</button>
+        <button onclick="calculate('*')">×</button>
+        <button onclick="calculate('/')">÷</button>
+
+        <h2 id="result">النتيجة: 0</h2>
+    </div>
+
+    <script>
+        function calculate(operation) {
+            // 1. جلب الأرقام التي كتبها المستخدم في الخانات وتحويلها لأرقام حقيقية
+            let n1 = parseFloat(document.getElementById('num1').value);
+            let n2 = parseFloat(document.getElementById('num2').value);
+            let total = 0;
+
+            // التأكد أن المستخدم كتب أرقاماً فعلاً
+            if (isNaN(n1) || !n2 && n2 !== 0) {
+                document.getElementById('result').innerText = "الرجاء إدخال الأرقام!";
+                return;
+            }
+
+            // 2. تنفيذ العملية بناءً على الزر الذي ضغط عليه المستخدم
+            if (operation === '+') { total = n1 + n2; }
+            else if (operation === '-') { total = n1 - n2; }
+            else if (operation === '*') { total = n1 * n2; }
+            else if (operation === '/') { 
+                if(n2 === 0) { total = "لا يمكن القسمة على صفر!"; } 
+                else { total = n1 / n2; }
+            }
+
+            // 3. طباعة النتيجة في الصفحة
+            document.getElementById('result').innerText = "النتيجة: " + total;
+        }
+    </script>
+
+</body>
+</html>
